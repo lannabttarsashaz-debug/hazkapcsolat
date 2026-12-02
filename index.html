@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Tulajdonosi adategyeztetés</title>
+  <meta name="robots" content="noindex">
+  <style>
+    :root {
+      --navy: #142c3b;
+      --ink: #1b3040;
+      --muted: #4c636f;
+      --line: #dae2e7;
+      --field-border: #a3afb9;
+      --consent: #eaf2f4;
+      --button: #153c43;
+      --focus: #29666f;
+      font: 100%/1.45 Georgia, serif;
+      color: var(--ink);
+      background: #f6f8f9;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+
+    .layout {
+      display: grid;
+      gap: 1rem;
+      max-width: 38rem;
+      margin: 1.5rem auto;
+      padding: 1.25rem;
+      border-radius: 0.875rem;
+      background: var(--navy);
+    }
+
+    .intro {
+      padding: 0.75rem 1rem 0.25rem;
+      color: white;
+    }
+
+    h1 {
+      margin: 0;
+      font: 2.3125rem/1.22 Georgia, serif;
+    }
+
+    .description {
+      margin: 0.625rem 0 0;
+      color: #d2dfe5;
+      font-size: 1.0625rem;
+      line-height: 1.55;
+    }
+
+    form {
+      min-width: 0;
+      margin: 0;
+      padding: 2.125rem;
+      border-radius: 0.75rem;
+      background: white;
+    }
+
+    .form-section + .form-section {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .field + .field { margin-top: 0.875rem; }
+
+    .field label {
+      display: block;
+      margin-bottom: 0.375rem;
+      font-size: 0.9375rem;
+      font-weight: 700;
+    }
+
+    .field input {
+      display: block;
+      width: 100%;
+      min-height: 2.75rem;
+      padding: 0.5625rem 0.75rem;
+      border: 1px solid var(--field-border);
+      border-radius: 0.5rem;
+      background: white;
+      color: inherit;
+      font: inherit;
+    }
+
+    .hint {
+      margin: 0.375rem 0 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .consent {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: start;
+      gap: 0.75rem;
+      margin-top: 1.625rem;
+      padding: 1rem;
+      border-radius: 0.5625rem;
+      background: var(--consent);
+      color: #203c49;
+      font-size: 0.9375rem;
+      cursor: pointer;
+    }
+
+    .consent input {
+      width: 1.3125rem;
+      height: 1.3125rem;
+      margin: 0.125rem 0 0;
+      accent-color: var(--button);
+      cursor: pointer;
+    }
+
+    .consent a {
+      color: inherit;
+      overflow-wrap: anywhere;
+      text-underline-offset: 0.15em;
+    }
+
+    button {
+      width: 100%;
+      min-height: 3.0625rem;
+      margin-top: 1.625rem;
+      padding: 0.625rem 1rem;
+      border: 0;
+      border-radius: 0.5rem;
+      background: var(--button);
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover { background: #1d5058; }
+    button:disabled { opacity: 0.65; cursor: default; }
+    :is(input, button, a):focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .status { margin: 0.75rem 0 0; color: var(--muted); }
+    .status:empty { margin: 0; }
+
+    @media (max-width: 40.5rem) {
+      .layout { margin-inline: 1.25rem; }
+    }
+
+    @media (max-width: 48rem) {
+      .layout {
+        display: block;
+        max-width: 34rem;
+        margin: 0 auto;
+        padding: 0.8125rem;
+        border-radius: 0;
+        background: white;
+      }
+
+      .intro {
+        padding: 1.125rem 1.1875rem 1.1875rem;
+        border-radius: 0.75rem;
+        background: var(--navy);
+      }
+
+      h1 { font-size: clamp(1.375rem, 6.45vw, 1.625rem); }
+      .description { margin-top: 0.75rem; font-size: 0.9375rem; }
+      form { padding: 1.25rem 0.75rem 0.625rem; }
+      .form-section + .form-section { margin-top: 1.125rem; }
+      .field + .field { margin-top: 0.625rem; }
+      .consent { margin-top: 1rem; padding: 0.8125rem; font-size: 0.875rem; }
+      button { margin-top: 0.875rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="layout">
+    <header class="intro">
+      <h1>Tulajdonosi adategyeztetés</h1>
+      <p class="description">Az alábbi űrlapon rögzítheti a társasházi kapcsolattartáshoz szükséges adatokat.</p>
+    </header>
+
+    <form id="adategyeztetes" aria-label="Tulajdonosi adategyeztetés" autocomplete="off">
+      <div class="form-section">
+        <div class="field">
+          <label for="tulajdonos-neve">Tulajdonos neve</label>
+          <input id="tulajdonos-neve" name="tulajdonos_neve" type="text" required>
+        </div>
+        <div class="field">
+          <label for="haz">Társasház</label>
+          <input id="haz" name="haz" type="text" list="haz-lista" autocomplete="off" required>
+          <datalist id="haz-lista"></datalist>
+        </div>
+        <div class="field">
+          <label for="albetet">Lépcsőház, emelet, ajtó / garázs vagy tároló száma</label>
+          <input id="albetet" name="albetet" type="text" list="albetet-lista" autocomplete="off" required>
+          <datalist id="albetet-lista"></datalist>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="field">
+          <label for="kapcsolattarto-neve">Kapcsolattartó neve</label>
+          <input id="kapcsolattarto-neve" name="kapcsolattarto_neve" type="text" required>
+        </div>
+        <div class="field">
+          <label for="kapcsolattarto-email">Kapcsolattartó e-mail-címe</label>
+          <input id="kapcsolattarto-email" name="kapcsolattarto_email" type="email" required>
+        </div>
+        <div class="field">
+          <label for="kapcsolattarto-telefon">Kapcsolattartó telefonszáma</label>
+          <input id="kapcsolattarto-telefon" name="kapcsolattarto_telefon" type="tel" required>
+        </div>
+      </div>
+
+      <label class="consent">
+        <input name="emailes_kezbesites" type="checkbox" value="igen">
+        <span>Kérem, hogy a megadott e-mail-címre küldjék a társasház hivatalos leveleit. Tudomásul veszem, hogy a közös képviselet ezeket a <a href="mailto:lannabt.kapcsolat@gmail.com"><strong>lannabt.kapcsolat@gmail.com</strong></a> címről küldi.</span>
+      </label>
+
+      <button type="submit" disabled>Adatok elküldése</button>
+      <p class="status" role="status"></p>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById("adategyeztetes");
+    const hazMezo = document.getElementById("haz");
+    const albetetMezo = document.getElementById("albetet");
+    let adatok = { hazak: [], lakasok: {} };
+
+    function opciok(lista, ertekek) {
+      lista.replaceChildren(...ertekek.map((ertek) => {
+        const opcio = document.createElement("option");
+        opcio.value = ertek;
+        return opcio;
+      }));
+    }
+
+    function albetetLista() {
+      opciok(document.getElementById("albetet-lista"), adatok.lakasok[hazMezo.value] || []);
+    }
+
+    fetch("adatok.json", { cache: "no-store" })
+      .then((valasz) => valasz.json())
+      .then((json) => {
+        adatok = json;
+        opciok(document.getElementById("haz-lista"), adatok.hazak);
+        albetetLista();
+      });
+
+    hazMezo.addEventListener("input", albetetLista);
+
+    // Replace this preview handler when connecting the form to the submission endpoint.
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      form.querySelector("[role=status]").textContent = "Ez az űrlap előnézete. Az elküldés még nincs bekötve.";
+    });
+
+    form.querySelector("button").disabled = false;
+  </script>
+</body>
+</html>
