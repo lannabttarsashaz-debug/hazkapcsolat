@@ -141,6 +141,9 @@
       outline-offset: 2px;
     }
 
+    .csapda { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; }
+    .koszonjuk { margin: 0; font-size: 1.125rem; font-weight: 700; }
+
     .status { margin: 0.75rem 0 0; color: var(--muted); }
     .status:empty { margin: 0; }
 
@@ -219,6 +222,8 @@
         <span>Kérem, hogy a megadott e-mail-címre küldjék a társasház hivatalos leveleit. Tudomásul veszem, hogy a közös képviselet ezeket a <a href="mailto:lannabt.kapcsolat@gmail.com"><strong>lannabt.kapcsolat@gmail.com</strong></a> címről küldi.</span>
       </label>
 
+      <input class="csapda" name="weboldal" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+
       <button type="submit" disabled>Adatok elküldése</button>
       <p class="status" role="status"></p>
     </form>
@@ -242,8 +247,11 @@
       opciok(document.getElementById("albetet-lista"), adatok.lakasok[hazMezo.value] || []);
     }
 
-    fetch("adatok.json", { cache: "no-store" })
+    const HATTER = "https://script.google.com/macros/s/AKfycbyLEOywtLuDcyg3kR1Hi1-1mSLXQtVK_clIINjTbWzprTs72y39AAdN7jBiLbb2R9vxaQ/exec";
+
+    fetch(HATTER)
       .then((valasz) => valasz.json())
+      .catch(() => fetch("adatok.json").then((valasz) => valasz.json()))
       .then((json) => {
         adatok = json;
         opciok(document.getElementById("haz-lista"), adatok.hazak);
@@ -252,10 +260,24 @@
 
     hazMezo.addEventListener("input", albetetLista);
 
-    // Replace this preview handler when connecting the form to the submission endpoint.
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      form.querySelector("[role=status]").textContent = "Ez az űrlap előnézete. Az elküldés még nincs bekötve.";
+      const gomb = form.querySelector("button");
+      const allapot = form.querySelector("[role=status]");
+      const adat = Object.fromEntries(new FormData(form));
+      gomb.disabled = true;
+      allapot.textContent = "";
+      try {
+        const valasz = await fetch(HATTER, { method: "POST", body: JSON.stringify(adat) });
+        if (!(await valasz.json()).ok) throw new Error();
+        form.replaceChildren(Object.assign(document.createElement("p"), {
+          className: "koszonjuk",
+          textContent: "Köszönjük, az adatokat megkaptuk."
+        }));
+      } catch {
+        allapot.textContent = "Az elküldés nem sikerült. Kérjük, próbálja újra.";
+        gomb.disabled = false;
+      }
     });
 
     form.querySelector("button").disabled = false;
